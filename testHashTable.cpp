@@ -2,6 +2,7 @@
 #include "HashTable.h"
 
 int main() {
+    // Test HashTable
     HashTable<int> ht(5);
     ht.insert("One", 1);
     ht.insert("Two", 2);

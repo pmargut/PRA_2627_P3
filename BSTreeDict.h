@@ -12,31 +12,24 @@ template <typename V>
 class BSTreeDict : public Dict<V> {
 
     private:
-        BSTree<TableEntry<V>>* tree;    // ABB de pares clave->valor
+        BSTree<TableEntry<V>>* tree;  
 
     public:
-        // Constructor: crea un ABB vacio
         BSTreeDict() {
             tree = new BSTree<TableEntry<V>>();
-        }
-
-        // Destructor: libera el ABB
+	}
         ~BSTreeDict() {
             delete tree;
         }
 
-        // Imprime el diccionario (ABB en inorden)
         friend std::ostream& operator<<(std::ostream &out, const BSTreeDict<V> &bsd) {
             out << *bsd.tree;
             return out;
         }
 
-        // Devuelve el valor de key; lanza excepcion si no existe
         V operator[](std::string key) {
             return search(key);
         }
-
-        // ---- Metodos heredados de Dict<V> ----
 
         void insert(std::string key, V value) override {
             try {
@@ -55,8 +48,8 @@ class BSTreeDict : public Dict<V> {
         }
 
         V remove(std::string key) override {
-            V valor = search(key);      // lanza excepcion si no existe
-            tree->remove(TableEntry<V>(key));
+            V valor = search(key);      
+	    tree->remove(TableEntry<V>(key));
             return valor;
         }
 

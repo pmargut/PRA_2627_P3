@@ -3,19 +3,19 @@
 #include "BSTreeDict.h"
 
 int main() {
-    // --- Test de BSTree<int> ---
-    BSTree<int> t;
+    // Test BSTree
+    	BSTree<int> t;
     int v[] = {50, 30, 70, 20, 40, 60, 80};
     for (int x : v) t.insert(x);
     std::cout << "Arbol: " << t << " (size = " << t.size() << ")" << std::endl;
     std::cout << "search(40) = " << t.search(40) << std::endl;
-    t.remove(50);   // nodo con dos hijos
-    t.remove(20);   // hoja
+    t.remove(50);   
+    t.remove(20);   
     std::cout << "Tras remove(50), remove(20): " << t << " (size = " << t.size() << ")" << std::endl;
     try { t.insert(30); }  catch (std::runtime_error &e) { std::cout << e.what() << std::endl; }
     try { t.remove(999); } catch (std::runtime_error &e) { std::cout << e.what() << std::endl; }
 
-    // --- Test de BSTreeDict<int> ---
+    // Test BSTreeDict
     BSTreeDict<int> d;
     d.insert("One", 1);
     d.insert("Two", 2);

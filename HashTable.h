@@ -13,11 +13,10 @@ template <typename V>
 class HashTable : public Dict<V> {
 
     private:
-        int n;                          // elementos almacenados
-        int max;                        // numero total de cubetas
-        ListLinked<TableEntry<V>>* table;  // array de listas enlazadas
+        int n;                          
+        int max;                        
+	ListLinked<TableEntry<V>>* table;  
 
-        // Funcion hash: suma de los valores ASCII de la clave módulo max
         int h(std::string key) {
             int suma = 0;
             for (int i = 0; i < (int)key.size(); i++) {
@@ -27,25 +26,21 @@ class HashTable : public Dict<V> {
         }
 
     public:
-        // Constructor: reserva memoria para 'size' cubetas
         HashTable(int size) {
             table = new ListLinked<TableEntry<V>>[size];
             n = 0;
             max = size;
         }
 
-        // Destructor: libera la memoria dinamica
         ~HashTable() {
             delete[] table;
         }
 
-        // Numero total de cubetas
         int capacity() {
             return max;
         }
 
-        // Imprime el contenido de la tabla hash
-        friend std::ostream& operator<<(std::ostream &out, const HashTable<V> &th) {
+	friend std::ostream& operator<<(std::ostream &out, const HashTable<V> &th) {
             out << "HashTable [entries: " << th.n << ", capacity: " << th.max << "]" << std::endl;
             out << "==============" << std::endl << std::endl;
             for (int i = 0; i < th.max; i++) {
@@ -56,12 +51,9 @@ class HashTable : public Dict<V> {
             return out;
         }
 
-        // Devuelve el valor de key; lanza excepcion si no existe
-        V operator[](std::string key) {
+	V operator[](std::string key) {
             return search(key);
         }
-
-        // ---- Metodos heredados de Dict<V> ----
 
         void insert(std::string key, V value) override {
             int cubeta = h(key);
