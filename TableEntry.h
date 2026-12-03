@@ -29,6 +29,15 @@ class TableEntry {
             return te1.key != te2.key;
         }
 
+        // Ordenacion por clave (necesaria para el ABB)
+        friend bool operator<(const TableEntry<V> &te1, const TableEntry<V> &te2) {
+            return te1.key < te2.key;
+        }
+
+        friend bool operator>(const TableEntry<V> &te1, const TableEntry<V> &te2) {
+            return te1.key > te2.key;
+        }
+
         // Imprime el par clave->valor
         friend std::ostream& operator<<(std::ostream &out, const TableEntry<V> &te) {
             out << "('" << te.key << "' => " << te.value << ")";
